@@ -3,6 +3,7 @@ name: Python Quality & Docker Build
 on:
   push:
     branches: [ "main", "init" ]
+    tags: [ "*.*.*" ]
   pull_request:
     branches: [ "main" ]
 
@@ -69,13 +70,15 @@ jobs:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
             type=ref,event=branch
+            type=ref,event=tag
             type=sha,format=short
-            latest
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v5
         with:
           context: ./src
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
