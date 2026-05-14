@@ -28,6 +28,11 @@ jobs:
       - name: Lint Python (Ruff)
         run: ruff check .
 
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
+
       - name: Security Check (Bandit)
         run: bandit -r . -f txt
 
