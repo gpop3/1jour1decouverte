@@ -1,0 +1,21 @@
+services:
+  decouverte:
+    build: src
+    container_name: decouverte-du-jour
+    restart: unless-stopped
+    environment:
+      - ANTHROPIC_API_KEY=
+      - TWILIO_ACCOUNT_SID=
+      - TWILIO_AUTH_TOKEN=
+      - TWILIO_FROM=whatsapp:+1
+      - WHATSAPP_TO=whatsapp:+3
+      - HEURE_ENVOI=07:30
+      - PYTHONUNBUFFERED=1
+      - TZ=Europe/Paris
+    volumes:
+      - ./data:/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
