@@ -9,8 +9,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir --user -r requirements.txt
 
-
-# --- ÉTAPE 2 : Image Finale ---
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1
