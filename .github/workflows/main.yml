@@ -12,7 +12,7 @@ env:
 
 jobs:
   quality-and-security:
-    runs-on: raspberry
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
 
   build-and-push:
     needs: quality-and-security
-    runs-on: raspberry
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
