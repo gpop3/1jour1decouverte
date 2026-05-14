@@ -34,7 +34,7 @@ jobs:
       - name: Lint Dockerfile (Hadolint)
         uses: hadolint/hadolint-action@v3.1.0
         with:
-          dockerfile: Dockerfile
+          dockerfile: ./src/Dockerfile
 
   build-and-push:
     needs: quality-and-security
